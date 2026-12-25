@@ -3,1584 +3,332 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yayasan Talaqqi Center Indonesia</title>
-    <!-- Tailwind CSS CDN -->
+    <title>Ruang Admin — Yayasan Talaqqi Center Indonesia</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
-    
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
                     colors: {
-                        forest: {
-                            950: '#062105',
-                            900: '#0b3b09',
-                            800: '#10490b',
-                            700: '#1d6f0d',
-                            600: '#258711',
-                        },
-                        limeglow: {
-                            400: '#84cc16',
-                            500: '#76c800',
-                            600: '#5ea100',
-                        },
-                        gold: {
-                            400: '#facc15',
-                            500: '#f4c430',
-                            600: '#ca8a04',
-                        }
+                        forest: { 950: '#062105', 900: '#0b3b09', 800: '#10490b', 700: '#1d6f0d', 600: '#258711' },
+                        limeglow: { 400: '#84cc16', 500: '#76c800', 600: '#5ea100' }
                     }
                 }
             }
         }
     </script>
     <style>
-        /* Gradasi hijau utama terinspirasi dari gambar ke-2 */
-        .bg-theme-hero {
-            background:
-                radial-gradient(circle at 85% 15%, rgba(118, 200, 0, 0.45) 0%, rgba(118, 200, 0, 0) 48%),
-                radial-gradient(circle at 12% 88%, rgba(37, 135, 17, 0.55) 0%, rgba(37, 135, 17, 0) 50%),
-                linear-gradient(135deg, #1d6f0d 0%, #10490b 52%, #0b3b09 100%);
-        }
         .bg-theme-sidebar {
-            background:
-                radial-gradient(circle at 90% 5%, rgba(118, 200, 0, 0.25) 0%, rgba(118, 200, 0, 0) 40%),
-                linear-gradient(180deg, #10490b 0%, #0b3b09 55%, #062105 100%);
+            background: linear-gradient(180deg, #10490b 0%, #0b3b09 55%, #062105 100%);
         }
         .bg-theme-cta {
             background: linear-gradient(135deg, #258711 0%, #10490b 100%);
         }
-        .bg-theme-cta:hover {
-            background: linear-gradient(135deg, #76c800 0%, #1d6f0d 100%);
-        }
-        .bg-theme-accent {
-            background:
-                radial-gradient(circle at 95% 10%, rgba(132, 204, 22, 0.35) 0%, rgba(132, 204, 22, 0) 45%),
-                linear-gradient(135deg, #1d6f0d 0%, #0b3b09 100%);
-        }
-        .bg-theme-footer {
-            background:
-                radial-gradient(circle at 15% 95%, rgba(118, 200, 0, 0.18) 0%, rgba(118, 200, 0, 0) 45%),
-                linear-gradient(180deg, #0b3b09 0%, #062105 100%);
-        }
-
-        /* Simulasi 2 Versi Tampilan: PC (Desktop) & Handphone (Mobile) */
-        .view-mode-btn.is-active {
+        .admin-nav-btn.is-active,
+        .admin-quick-pill.is-active {
             background-color: #0b3b09;
             color: #ffffff;
-            box-shadow: 0 2px 6px rgba(11, 59, 9, 0.25);
         }
-        html.force-mobile-view {
-            background-color: #0f172a;
-        }
-        html.force-mobile-view body {
-            max-width: 430px;
-            margin: 0 auto;
-            min-height: 100vh;
-            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55);
-            border-left: 8px solid #1e293b;
-            border-right: 8px solid #1e293b;
-            overflow-x: hidden;
-        }
-        html.force-mobile-view #navbar {
-            max-width: 414px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-        html.force-mobile-view #admin-sidebar {
-            position: fixed;
-            transform: translateX(-100%);
-        }
-        html.force-mobile-view #admin-sidebar.is-open {
-            transform: translateX(0);
-        }
-        html.force-mobile-view .lg\:hidden {
-            display: inline-flex !important;
-        }
-        html.force-mobile-view nav.lg\:flex,
-        html.force-mobile-view #public-view .md\:flex {
-            display: none !important;
-        }
-        html.force-mobile-view .lg\:grid-cols-12,
-        html.force-mobile-view .grid-cols-1.md\:grid-cols-3,
-        html.force-mobile-view .grid-cols-1.md\:grid-cols-4,
-        html.force-mobile-view .grid-cols-1.sm\:grid-cols-2,
-        html.force-mobile-view .grid-cols-2.lg\:grid-cols-4,
-        html.force-mobile-view .grid-cols-2,
-        html.force-mobile-view .grid-cols-3 {
-            grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
-        }
-        html.force-mobile-view .lg\:col-span-5,
-        html.force-mobile-view .lg\:col-span-7,
-        html.force-mobile-view .md\:col-span-2,
-        html.force-mobile-view .md\:col-span-3 {
-            grid-column: span 1 / span 1 !important;
-        }
-        html.force-mobile-view .leader-photo-frame {
-            aspect-ratio: 3 / 4 !important;
-            height: auto !important;
-        }
-        html.force-mobile-view .leader-photo-img {
-            width: 100% !important;
-            height: 100% !important;
-            object-fit: cover !important;
-        }
-        @media (max-width: 767.98px) {
-            .stats-grid-1col {
-                grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
-            }
-            .leader-photo-frame {
-                aspect-ratio: 3 / 4 !important;
-                height: auto !important;
-            }
-            .leader-photo-img {
-                width: 100% !important;
-                height: 100% !important;
-                object-fit: cover !important;
-            }
+        [dir="auto"] {
+            font-family: 'Noto Naskh Arabic', 'Inter', sans-serif;
         }
     </style>
 </head>
-<body class="font-sans text-slate-800 bg-slate-50 antialiased selection:bg-limeglow-400 selection:text-forest-950">
-
-    <!-- ========================================================================= -->
-    <!-- MODE 1: HALAMAN PENGUNJUNG (PUBLIC VIEW)                                  -->
-    <!-- ========================================================================= -->
-    <div id="public-view" class="block">
-        <!-- NAVBAR -->
-        <header id="navbar" class="fixed w-full top-0 z-40 transition-all duration-300 bg-white/95 backdrop-blur-md shadow-sm border-b border-emerald-100">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex justify-between items-center h-20">
-                    <!-- Logo Lembaga -->
-                    <a href="#beranda" class="flex items-center space-x-3 group">
-                        <div class="brand-logo-slot hidden w-11 h-11 rounded-xl bg-forest-900 items-center justify-center p-1.5 shadow-md ring-2 ring-limeglow-500/30 group-hover:scale-105 transition-transform overflow-hidden shrink-0"></div>
-                        <div class="flex flex-col">
-                            <span class="school-name font-extrabold text-base sm:text-lg text-forest-900 leading-tight tracking-tight">Yayasan Talaqqi Center Indonesia</span>
-                            <span class="school-slogan text-[10px] sm:text-[11px] font-semibold text-forest-600 uppercase tracking-wider truncate max-w-[200px] sm:max-w-[280px]">Mencetak Generasi Qur'ani & Berakhlak Mulia</span>
-                        </div>
-                    </a>
-
-                    <!-- Menu Navigasi Desktop -->
-                    <nav class="hidden lg:flex items-center space-x-7">
-                        <a href="#beranda" class="text-sm font-medium text-slate-700 hover:text-forest-700 transition-colors">Beranda</a>
-                        <a href="#profil" class="text-sm font-medium text-slate-700 hover:text-forest-700 transition-colors">Profil</a>
-                        <a href="#program" class="text-sm font-medium text-slate-700 hover:text-forest-700 transition-colors">Program</a>
-                        <a href="#berita" class="text-sm font-medium text-slate-700 hover:text-forest-700 transition-colors">Berita</a>
-                        <a href="#ppdb" class="text-sm font-medium text-slate-700 hover:text-forest-700 transition-colors">PPDB</a>
-                    </nav>
-
-                    <!-- Tombol Login Admin & PPDB Desktop -->
-                    <div class="hidden md:flex items-center gap-3">
-                        <!-- Pemilih Versi PC / HP -->
-                        <div class="inline-flex items-center bg-emerald-50 p-1 rounded-xl border border-emerald-200" role="group" aria-label="Pilih versi tampilan">
-                            <button type="button" onclick="setViewportMode('auto')" data-mode="auto" class="view-mode-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-forest-900 transition-all">Auto</button>
-                            <button type="button" onclick="setViewportMode('pc')" data-mode="pc" class="view-mode-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-forest-900 transition-all inline-flex items-center gap-1">
-                                <i data-lucide="monitor" class="w-3.5 h-3.5"></i> PC
-                            </button>
-                            <button type="button" onclick="setViewportMode('hp')" data-mode="hp" class="view-mode-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-forest-900 transition-all inline-flex items-center gap-1">
-                                <i data-lucide="smartphone" class="w-3.5 h-3.5"></i> HP
-                            </button>
-                        </div>
-                        <button onclick="openLoginModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-forest-900 hover:text-white text-forest-900 font-semibold text-sm border border-emerald-200 transition-all">
-                            <i data-lucide="shield-check" class="w-4 h-4"></i>
-                            Login Admin
-                        </button>
-                        <a href="#ppdb" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-theme-cta text-white font-semibold text-sm shadow-md transition-all">
-                            <i data-lucide="user-plus" class="w-4 h-4"></i>
-                            Daftar PPDB
-                        </a>
-                    </div>
-
-                    <!-- Tombol Menu Mobile -->
-                    <button id="mobile-menu-btn" aria-label="Buka menu navigasi" class="lg:hidden p-2 rounded-lg text-forest-900 hover:bg-emerald-50 focus:outline-none">
-                        <i data-lucide="menu" class="w-6 h-6"></i>
-                    </button>
-                </div>
+<body class="font-sans text-slate-800 bg-slate-100 antialiased">
+    <!-- LOGIN -->
+    <div id="admin-login-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-forest-950 via-forest-900 to-forest-700">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl">
+            <div class="text-center mb-6">
+                <span class="text-[11px] font-bold uppercase tracking-widest text-forest-600 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">talaqqicenter.id/adminkeren</span>
+                <h1 class="text-2xl font-extrabold text-forest-900 mt-3">Login Ruang Admin</h1>
+                <p class="text-sm text-slate-500 mt-1">Yayasan Talaqqi Center Indonesia</p>
             </div>
-
-            <!-- Menu Navigasi Mobile -->
-            <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-emerald-100 px-4 pt-2 pb-6 space-y-1 shadow-lg">
-                <a href="#beranda" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-emerald-50 hover:text-forest-900">Beranda</a>
-                <a href="#profil" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-emerald-50 hover:text-forest-900">Profil</a>
-                <a href="#program" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-emerald-50 hover:text-forest-900">Program</a>
-                <a href="#berita" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-emerald-50 hover:text-forest-900">Berita</a>
-                <a href="#ppdb" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-emerald-50 hover:text-forest-900">PPDB</a>
-                <div class="pt-2 px-3">
-                    <p class="text-xs font-semibold text-slate-500 mb-2">Versi Tampilan:</p>
-                    <div class="grid grid-cols-3 gap-2">
-                        <button type="button" onclick="setViewportMode('auto')" data-mode="auto" class="view-mode-btn py-2 rounded-lg text-xs font-bold border border-emerald-200 text-forest-900">Auto</button>
-                        <button type="button" onclick="setViewportMode('pc')" data-mode="pc" class="view-mode-btn py-2 rounded-lg text-xs font-bold border border-emerald-200 text-forest-900">PC</button>
-                        <button type="button" onclick="setViewportMode('hp')" data-mode="hp" class="view-mode-btn py-2 rounded-lg text-xs font-bold border border-emerald-200 text-forest-900">HP</button>
-                    </div>
-                </div>
-                <div class="pt-3 flex flex-col gap-2">
-                    <button onclick="openLoginModal()" class="mobile-link flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-theme-cta text-white font-semibold shadow-sm">
-                        <i data-lucide="shield-check" class="w-5 h-5"></i>
-                        Login Admin
-                    </button>
-                </div>
-            </div>
-        </header>
-
-        <!-- HERO SECTION -->
-        <section id="beranda" class="relative pt-28 pb-24 lg:pt-40 lg:pb-32 overflow-hidden bg-theme-hero text-white">
-            <!-- Video Latar Belakang (Opsional dari Ruang Admin) -->
-            <video id="hero-bg-video" autoplay muted loop playsinline class="hidden absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-65"></video>
-            <!-- Overlay Gradasi Hijau agar menyatu dengan tema -->
-            <div class="pointer-events-none absolute inset-0 bg-theme-hero/75 z-0"></div>
-
-            <!-- Aksen cahaya lembut -->
-            <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-limeglow-500/20 blur-3xl z-0"></div>
-            <div class="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-forest-600/30 blur-3xl z-0"></div>
-
-            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                    <div class="lg:col-span-7 text-center lg:text-left">
-                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-limeglow-400/40 backdrop-blur-sm text-limeglow-400 text-xs sm:text-sm font-semibold mb-6">
-                            <span class="w-2 h-2 rounded-full bg-limeglow-400 animate-pulse"></span>
-                            Penerimaan Santri & Siswa Baru (PPDB) Telah Dibuka
-                        </div>
-                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
-                            Menghidupkan Cahaya <span class="text-gold-400">Al-Qur'an</span> & Ilmu Bersanad
-                        </h1>
-                        <p class="text-lg sm:text-xl text-emerald-50/90 leading-relaxed mb-10 max-w-2xl mx-auto lg:mx-0">
-                            Selamat datang di <span class="school-name font-bold text-white">Yayasan Talaqqi Center Indonesia</span>. Lembaga pendidikan Islam yang memadukan metode talaqqi bersanad, tahfizh Al-Qur'an, dan pembentukan akhlak mulia.
-                        </p>
-                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                            <a href="#ppdb" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-extrabold text-base shadow-xl transition-all">
-                                Daftar PPDB <i data-lucide="arrow-right" class="w-5 h-5"></i>
-                            </a>
-                            <a href="#program" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold text-base backdrop-blur-sm transition-all">
-                                <i data-lucide="book-open" class="w-5 h-5"></i> Lihat Program
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Card Logo Besar Elegan -->
-                    <div class="lg:col-span-5 flex justify-center">
-                        <div class="relative w-72 h-72 sm:w-80 sm:h-80 rounded-3xl bg-forest-950/60 backdrop-blur-md border border-limeglow-400/30 shadow-2xl flex flex-col items-center justify-center p-8 text-center">
-                            <div class="brand-logo-slot hidden w-44 h-44 items-center justify-center mb-3 overflow-hidden"></div>
-                            <span class="school-name text-white font-bold text-lg leading-snug">Yayasan Talaqqi Center Indonesia</span>
-                            <span class="school-slogan text-limeglow-400 text-xs font-medium mt-1">Talaqqi • Tahfizh • Dakwah</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- STATISTIK SINGKAT -->
-        <section class="relative z-20 -mt-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="stats-grid-1col grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-                <div class="bg-white rounded-2xl p-6 shadow-xl border border-emerald-100 flex flex-col items-center text-center">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-forest-700 flex items-center justify-center mb-3">
-                        <i data-lucide="users" class="w-6 h-6"></i>
-                    </div>
-                    <span class="text-3xl font-extrabold text-forest-900">1.250+</span>
-                    <span class="text-sm font-medium text-slate-500 mt-1">Santri / Siswa Aktif</span>
-                </div>
-                <div class="bg-white rounded-2xl p-6 shadow-xl border border-emerald-100 flex flex-col items-center text-center">
-                    <div class="w-12 h-12 rounded-xl bg-lime-50 text-forest-600 flex items-center justify-center mb-3">
-                        <i data-lucide="user-check" class="w-6 h-6"></i>
-                    </div>
-                    <span id="public-stat-teachers" class="text-3xl font-extrabold text-forest-900">0</span>
-                    <span class="text-sm font-medium text-slate-500 mt-1">Asatidz / Guru</span>
-                </div>
-                <div class="bg-white rounded-2xl p-6 shadow-xl border border-emerald-100 flex flex-col items-center text-center">
-                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-gold-600 flex items-center justify-center mb-3">
-                        <i data-lucide="book-marked" class="w-6 h-6"></i>
-                    </div>
-                    <span class="text-3xl font-extrabold text-forest-900">6</span>
-                    <span class="text-sm font-medium text-slate-500 mt-1">Program Unggulan</span>
-                </div>
-                <div class="bg-white rounded-2xl p-6 shadow-xl border border-emerald-100 flex flex-col items-center text-center">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-forest-700 flex items-center justify-center mb-3">
-                        <i data-lucide="calendar" class="w-6 h-6"></i>
-                    </div>
-                    <span class="text-3xl font-extrabold text-forest-900">2018</span>
-                    <span class="text-sm font-medium text-slate-500 mt-1">Tahun Berdiri</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- SAMBUTAN PIMPINAN YAYASAN -->
-        <section id="profil" class="py-20 bg-white mt-8">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                    <div class="lg:col-span-5">
-                        <div class="leader-photo-frame relative rounded-3xl overflow-hidden shadow-2xl border-4 border-emerald-50 aspect-[3/4] lg:aspect-auto lg:h-[380px]">
-                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80" 
-                                 onerror="this.src='https://placehold.co/600x700/0b3b09/f4c430?text=Pimpinan+Yayasan'"
-                                 alt="Pimpinan Yayasan" class="leader-photo-img w-full h-full object-cover object-top">
-                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-forest-950 via-forest-900/85 to-transparent p-6 text-white">
-                                <h3 class="font-bold text-xl">Ustadz Dr. H. Ahmad Hidayat, Lc., M.A.</h3>
-                                <p class="text-limeglow-400 text-sm font-medium">Pimpinan <span class="school-name">Yayasan Talaqqi Center Indonesia</span></p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="lg:col-span-7 space-y-5">
-                        <span class="inline-flex items-center gap-2 text-forest-700 font-semibold bg-emerald-50 border border-emerald-100 px-3.5 py-1 rounded-full text-xs">
-                            <i data-lucide="quote" class="w-3.5 h-3.5"></i> Sambutan Pimpinan Yayasan
-                        </span>
-                        <h2 class="text-xl sm:text-2xl font-bold text-forest-900 leading-snug">
-                            "Menjaga kemurnian bacaan Al-Qur'an dan adab menuntut ilmu melalui tradisi talaqqi."
-                        </h2>
-                        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
-                            Di tengah arus informasi modern, <span class="school-name font-semibold text-forest-900">Yayasan Talaqqi Center Indonesia</span> hadir sebagai pusat pembinaan Al-Qur'an, bahasa Arab, dan kajian keislaman yang autentik serta ramah untuk semua kalangan.
-                        </p>
-                        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
-                            Dengan bimbingan asatidz berpengalaman dan kurikulum terstruktur, kami berkomitmen melahirkan generasi Qur'ani yang cerdas, berakhlak mulia, dan bermanfaat bagi umat.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- PROGRAM PENDIDIKAN & KAJIAN -->
-        <section id="program" class="py-20 bg-emerald-50/50 border-y border-emerald-100">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-2xl mx-auto mb-14">
-                    <span class="text-forest-600 font-bold text-sm uppercase tracking-widest">Kurikulum Terpadu</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-forest-900 mt-2">Program Pendidikan & Kajian</h2>
-                    <div class="w-20 h-1.5 bg-limeglow-500 mx-auto mt-4 rounded-full"></div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <div class="bg-white rounded-2xl p-7 border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
-                        <div class="w-12 h-12 rounded-xl bg-theme-accent text-gold-400 flex items-center justify-center mb-5">
-                            <i data-lucide="book-open-check" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-forest-900 mb-2">Tahsin & Talaqqi Bersanad</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed">Perbaikan makharijul huruf dan tajwid secara intensif langsung di hadapan guru bersanad hingga Rasulullah ﷺ.</p>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-7 border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
-                        <div class="w-12 h-12 rounded-xl bg-theme-accent text-gold-400 flex items-center justify-center mb-5">
-                            <i data-lucide="star" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-forest-900 mb-2">Tahfizh Al-Qur'an 30 Juz</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed">Program hafalan Al-Qur'an terukur dengan setoran harian, muraja'ah berkala, dan ujian sertifikasi.</p>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-7 border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
-                        <div class="w-12 h-12 rounded-xl bg-theme-accent text-gold-400 flex items-center justify-center mb-5">
-                            <i data-lucide="languages" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-forest-900 mb-2">Bahasa Arab & Ilmu Alat</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed">Pembelajaran Nahwu, Sharaf, dan percakapan bahasa Arab aktif untuk memahami literatur turats Islam.</p>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-7 border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
-                        <div class="w-12 h-12 rounded-xl bg-theme-accent text-gold-400 flex items-center justify-center mb-5">
-                            <i data-lucide="scroll-text" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-forest-900 mb-2">Kajian Kitab Kuning</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed">Kajian rutin Fiqih, Aqidah, Hadits, dan Adab bersama para asatidz lulusan dalam dan luar negeri.</p>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-7 border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
-                        <div class="w-12 h-12 rounded-xl bg-theme-accent text-gold-400 flex items-center justify-center mb-5">
-                            <i data-lucide="laptop" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-forest-900 mb-2">Kelas Talaqqi Online</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed">Memudahkan peserta dari seluruh Indonesia untuk tetap belajar Al-Qur'an dan kajian secara daring interaktif.</p>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-7 border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
-                        <div class="w-12 h-12 rounded-xl bg-theme-accent text-gold-400 flex items-center justify-center mb-5">
-                            <i data-lucide="heart-handshake" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-forest-900 mb-2">Pembinaan Dai & Pengajar</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed">Kaderisasi guru Al-Qur'an profesional dan pendampingan dakwah masyarakat yang berakhlak santun.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- BERITA & KEGIATAN (DINAMIS DARI ADMIN) -->
-        <section id="berita" class="py-20 bg-slate-50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-                    <div>
-                        <span class="text-forest-600 font-bold text-sm uppercase tracking-widest">Informasi Terkini</span>
-                        <h2 class="text-3xl sm:text-4xl font-extrabold text-forest-900 mt-2">Berita & Kegiatan</h2>
-                        <div class="w-20 h-1.5 bg-limeglow-500 mt-4 rounded-full"></div>
-                    </div>
-                    <p class="text-slate-500 text-sm max-w-md">Daftar berita ini terhubung langsung dengan Ruang Admin. Klik berita untuk membaca selengkapnya.</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="news-container"></div>
-            </div>
-        </section>
-
-        <!-- FORMULIR PPDB & KONTAK -->
-        <section id="ppdb" class="py-20 bg-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                    <div class="lg:col-span-5 space-y-6" id="kontak">
-                        <span class="text-forest-600 font-bold text-sm uppercase tracking-widest">Penerimaan Peserta Baru</span>
-                        <h2 class="text-3xl sm:text-4xl font-extrabold text-forest-900">PPDB Online & Kontak</h2>
-                        <div class="w-20 h-1.5 bg-limeglow-500 rounded-full"></div>
-                        <p class="text-slate-600 leading-relaxed">
-                            Setiap data pendaftaran yang Anda kirim melalui formulir ini akan langsung masuk secara otomatis ke dalam tabel <strong>Data PPDB</strong> di Ruang Admin.
-                        </p>
-                        <div class="space-y-4 pt-2">
-                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100">
-                                <div class="w-10 h-10 rounded-xl bg-forest-900 text-limeglow-400 flex items-center justify-center shrink-0">
-                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-forest-900 text-sm">Alamat Sekretariat</h4>
-                                    <p class="school-address text-sm text-slate-600 mt-0.5">Jl. Pendidikan Islam No. 123, Medan, Sumatera Utara</p>
-                                </div>
-                            </div>
-                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100">
-                                <div class="w-10 h-10 rounded-xl bg-forest-900 text-limeglow-400 flex items-center justify-center shrink-0">
-                                    <i data-lucide="phone" class="w-5 h-5"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-forest-900 text-sm">Kontak / WhatsApp</h4>
-                                    <p class="school-phone text-sm text-slate-600 mt-0.5">+62 812-3456-7890</p>
-                                </div>
-                            </div>
-                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100">
-                                <div class="w-10 h-10 rounded-xl bg-forest-900 text-limeglow-400 flex items-center justify-center shrink-0">
-                                    <i data-lucide="mail" class="w-5 h-5"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-forest-900 text-sm">Email Resmi</h4>
-                                    <p class="school-email text-sm text-slate-600 mt-0.5">info@talaqqicenter.id</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-7">
-                        <div class="bg-slate-50 border border-emerald-200 rounded-3xl p-6 sm:p-10 shadow-sm">
-                            <h3 class="text-2xl font-bold text-forest-900 mb-6">Formulir Pendaftaran PPDB</h3>
-                            <form id="ppdb-form" class="space-y-5">
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                                    <div>
-                                        <label for="ppdb-nama" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Lengkap Calon Santri/Siswa *</label>
-                                        <input type="text" id="ppdb-nama" required placeholder="Contoh: Muhammad Fauzan" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-forest-600 outline-none bg-white">
-                                    </div>
-                                    <div>
-                                        <label for="ppdb-telepon" class="block text-sm font-semibold text-slate-700 mb-1.5">Nomor WhatsApp *</label>
-                                        <input type="tel" id="ppdb-telepon" required placeholder="081234567890" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-forest-600 outline-none bg-white">
-                                    </div>
-                                </div>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                                    <div>
-                                        <label for="ppdb-asal" class="block text-sm font-semibold text-slate-700 mb-1.5">Asal Sekolah / Domisili *</label>
-                                        <input type="text" id="ppdb-asal" required placeholder="Contoh: Medan Marelan" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-forest-600 outline-none bg-white">
-                                    </div>
-                                    <div>
-                                        <label for="ppdb-jurusan" class="block text-sm font-semibold text-slate-700 mb-1.5">Pilihan Program</label>
-                                        <select id="ppdb-jurusan" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-forest-600 outline-none bg-white">
-                                            <option value="Tahsin & Talaqqi Bersanad">Tahsin & Talaqqi Bersanad</option>
-                                            <option value="Tahfizh Al-Qur'an 30 Juz">Tahfizh Al-Qur'an 30 Juz</option>
-                                            <option value="Bahasa Arab & Ilmu Alat">Bahasa Arab & Ilmu Alat</option>
-                                            <option value="Kajian Kitab Kuning">Kajian Kitab Kuning</option>
-                                            <option value="Kelas Talaqqi Online">Kelas Talaqqi Online</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-theme-cta text-white font-bold text-base shadow-lg transition-all">
-                                    <i data-lucide="send" class="w-5 h-5"></i>
-                                    Kirim Pendaftaran PPDB
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- FOOTER -->
-        <footer class="bg-theme-footer text-emerald-100/80 pt-14 pb-8 border-t border-forest-700">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
-                    <div class="space-y-4">
-                        <div class="flex items-center gap-3">
-                            <div class="brand-logo-slot hidden w-12 h-12 rounded-xl bg-forest-950/70 border border-limeglow-400/30 items-center justify-center p-1.5 overflow-hidden shrink-0"></div>
-                            <div>
-                                <h3 class="school-name font-bold text-white text-base leading-tight">Yayasan Talaqqi Center Indonesia</h3>
-                                <p class="school-slogan text-xs text-limeglow-400">Mencetak Generasi Qur'ani</p>
-                            </div>
-                        </div>
-                        <p class="text-sm text-emerald-100/70 leading-relaxed">
-                            Pusat pembelajaran Al-Qur'an bersanad, tahfizh, bahasa Arab, dan kajian keislaman yang mencerahkan.
-                        </p>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-white mb-4">Tautan Cepat</h4>
-                        <ul class="space-y-2 text-sm">
-                            <li><a href="#beranda" class="hover:text-limeglow-400 transition-colors">Beranda</a></li>
-                            <li><a href="#profil" class="hover:text-limeglow-400 transition-colors">Profil Yayasan</a></li>
-                            <li><a href="#program" class="hover:text-limeglow-400 transition-colors">Program Pendidikan</a></li>
-                            <li><a href="#berita" class="hover:text-limeglow-400 transition-colors">Berita & Kegiatan</a></li>
-                            <li><a href="#ppdb" class="hover:text-limeglow-400 transition-colors">Pendaftaran PPDB</a></li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-white mb-4">Hubungi Kami</h4>
-                        <ul class="space-y-2.5 text-sm">
-                            <li class="flex items-start gap-2.5"><i data-lucide="map-pin" class="w-4 h-4 text-limeglow-400 shrink-0 mt-0.5"></i> <span class="school-address">Jl. Pendidikan Islam No. 123, Medan, Sumatera Utara</span></li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="phone" class="w-4 h-4 text-limeglow-400 shrink-0"></i> <span class="school-phone">+62 812-3456-7890</span></li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="mail" class="w-4 h-4 text-limeglow-400 shrink-0"></i> <span class="school-email">info@talaqqicenter.id</span></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="pt-6 text-center text-xs text-emerald-100/60">
-                    <p>&copy; 2026 <span class="school-name font-semibold text-white">Yayasan Talaqqi Center Indonesia</span>. Seluruh hak cipta dilindungi.</p>
-                </div>
-            </div>
-        </footer>
+            <form id="admin-login-form" class="space-y-4">
+                <input type="text" id="login-user" required placeholder="admin atau admin@talaqqicenter.id" class="w-full px-4 py-3 rounded-xl border border-slate-300">
+                <input type="password" id="login-pass" required placeholder="Kata sandi" class="w-full px-4 py-3 rounded-xl border border-slate-300">
+                <p id="login-error" class="text-xs text-red-600 font-semibold hidden">Username/email atau kata sandi salah.</p>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-theme-cta text-white font-bold">Masuk ke Ruang Admin</button>
+            </form>
+            <p class="mt-4 text-xs text-center text-slate-500">Default: <strong>admin</strong> / <strong>admin123</strong></p>
+        </div>
     </div>
 
-    <!-- ========================================================================= -->
-    <!-- MODE 2: RUANG ADMIN (ADMIN DASHBOARD)                                     -->
-    <!-- ========================================================================= -->
-    <div id="admin-view" class="hidden min-h-screen bg-slate-100 flex">
-        <!-- Sidebar Admin Desktop & Mobile -->
-        <aside id="admin-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-theme-sidebar text-emerald-100 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-2xl">
+    <!-- DASHBOARD -->
+    <div id="admin-dashboard" class="hidden min-h-screen flex bg-slate-100">
+        <div id="admin-sidebar-backdrop" class="fixed inset-0 bg-slate-950/60 z-30 hidden lg:hidden"></div>
+        <aside id="admin-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-72 bg-theme-sidebar text-white flex flex-col transition-transform -translate-x-full lg:translate-x-0 shrink-0">
             <div class="p-6 border-b border-white/10 flex items-center justify-between">
-                <div class="flex items-center gap-3 min-w-0">
-                    <div class="brand-logo-slot hidden w-10 h-10 rounded-xl bg-forest-950/70 border border-limeglow-400/30 items-center justify-center p-1 overflow-hidden shrink-0"></div>
-                    <div class="min-w-0">
-                        <h2 class="font-bold text-white text-sm leading-tight">Ruang Admin</h2>
-                        <p class="school-name text-[11px] text-limeglow-400 truncate">Yayasan Talaqqi Center Indonesia</p>
-                    </div>
+                <div>
+                    <h2 class="font-bold text-sm">Ruang Admin</h2>
+                    <p class="text-[11px] text-limeglow-400">Yayasan Talaqqi Center Indonesia</p>
                 </div>
-                <button id="close-sidebar-btn" class="lg:hidden text-emerald-200 hover:text-white">
+                <button type="button" id="close-admin-sidebar" class="lg:hidden p-1.5 rounded-lg hover:bg-white/10">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
-
-            <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
-                <button onclick="switchAdminTab('dashboard')" data-tab="dashboard" class="admin-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors bg-limeglow-500/20 text-white border border-limeglow-400/30">
-                    <i data-lucide="bar-chart-3" class="w-5 h-5 text-limeglow-400"></i> Ringkasan
-                </button>
-                <button onclick="switchAdminTab('berita')" data-tab="berita" class="admin-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors hover:bg-white/10 hover:text-white">
-                    <i data-lucide="newspaper" class="w-5 h-5"></i> Kelola Berita
-                </button>
-                <button onclick="switchAdminTab('ppdb')" data-tab="ppdb" class="admin-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors hover:bg-white/10 hover:text-white">
-                    <i data-lucide="users" class="w-5 h-5"></i> Data PPDB
-                </button>
-                <button onclick="switchAdminTab('guru')" data-tab="guru" class="admin-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors hover:bg-white/10 hover:text-white">
-                    <i data-lucide="user-check" class="w-5 h-5"></i> Data Guru / Asatidz
-                </button>
-                <button onclick="switchAdminTab('pengaturan')" data-tab="pengaturan" class="admin-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors hover:bg-white/10 hover:text-white">
-                    <i data-lucide="settings" class="w-5 h-5"></i> Pengaturan Lembaga
-                </button>
+            <nav class="flex-1 px-3 py-5 space-y-1">
+                <button type="button" data-tab="ringkasan" class="admin-nav-btn is-active w-full text-left px-4 py-3 rounded-xl text-sm font-medium">Ringkasan</button>
+                <button type="button" data-tab="berita" class="admin-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium">Berita (ID/AR)</button>
+                <button type="button" data-tab="ppdb" class="admin-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium">Data PPDB</button>
+                <button type="button" data-tab="pengaturan" class="admin-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium">Pengaturan & Akun</button>
             </nav>
-
             <div class="p-4 border-t border-white/10 space-y-2">
-                <button onclick="exitAdminView()" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition-colors">
-                    <i data-lucide="external-link" class="w-4 h-4"></i> Kembali ke Web Pengunjung
-                </button>
-                <button onclick="logoutAdmin()" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-red-500/20 hover:bg-red-500 hover:text-white text-red-200 text-sm font-semibold transition-colors">
-                    <i data-lucide="log-out" class="w-4 h-4"></i> Logout
-                </button>
+                <a id="open-public-link" href="../index.html" target="_top" class="block text-center py-2.5 rounded-xl bg-white/10 text-sm font-semibold">Buka Halaman Publik</a>
+                <button type="button" id="admin-logout-btn" class="w-full py-2.5 rounded-xl bg-red-500/20 text-red-100 text-sm font-semibold">Keluar</button>
             </div>
         </aside>
 
-        <!-- Konten Utama Admin -->
         <div class="flex-1 flex flex-col min-w-0">
-            <!-- Topbar Admin -->
-            <header class="bg-white border-b border-emerald-100 px-6 py-4 flex items-center justify-between sticky top-0 z-30">
+            <header class="bg-white border-b border-slate-200 px-4 sm:px-8 h-16 flex items-center justify-between sticky top-0 z-20">
                 <div class="flex items-center gap-3">
-                    <button id="open-sidebar-btn" class="lg:hidden p-2 rounded-lg text-forest-900 hover:bg-emerald-50">
-                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    <button type="button" id="open-admin-sidebar" class="lg:hidden p-2 rounded-lg text-forest-900">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
-                    <h1 id="admin-page-title" class="text-xl font-bold text-forest-900">Ringkasan Statistik</h1>
+                    <h1 id="admin-page-title" class="text-lg font-extrabold text-forest-900">Ringkasan</h1>
                 </div>
-                <div class="flex items-center gap-3">
-                    <div class="hidden sm:inline-flex items-center bg-emerald-50 p-1 rounded-xl border border-emerald-200" role="group" aria-label="Pilih versi tampilan admin">
-                        <button type="button" onclick="setViewportMode('auto')" data-mode="auto" class="view-mode-btn px-2.5 py-1 rounded-lg text-xs font-bold text-forest-900 transition-all">Auto</button>
-                        <button type="button" onclick="setViewportMode('pc')" data-mode="pc" class="view-mode-btn px-2.5 py-1 rounded-lg text-xs font-bold text-forest-900 transition-all">PC</button>
-                        <button type="button" onclick="setViewportMode('hp')" data-mode="hp" class="view-mode-btn px-2.5 py-1 rounded-lg text-xs font-bold text-forest-900 transition-all">HP</button>
-                    </div>
-                    <span class="hidden md:inline-block text-xs font-semibold text-forest-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full">
-                        Administrator Aktif
-                    </span>
-                    <div class="w-9 h-9 rounded-full bg-theme-cta text-white flex items-center justify-center font-bold text-sm shadow-sm">A</div>
-                </div>
+                <span id="admin-active-email" class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-full">admin</span>
             </header>
 
-            <main class="p-6 lg:p-8 flex-1 overflow-y-auto">
-                <!-- TAB 1: RINGKASAN STATISTIK -->
-                <div id="tab-dashboard" class="admin-tab-content space-y-6">
-                    <div class="stats-grid-1col grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                        <div class="bg-white rounded-2xl p-6 border border-emerald-100 shadow-sm flex items-center justify-between">
-                            <div>
-                                <p class="text-sm font-medium text-slate-500">Total Pendaftar PPDB</p>
-                                <h3 id="stat-ppdb-count" class="text-3xl font-extrabold text-forest-900 mt-1">0</h3>
-                            </div>
-                            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-forest-700 flex items-center justify-center">
-                                <i data-lucide="user-plus" class="w-6 h-6"></i>
-                            </div>
+            <div class="lg:hidden flex items-center gap-2 px-4 py-2.5 bg-white border-b border-slate-200 overflow-x-auto whitespace-nowrap">
+                <button type="button" data-tab="ringkasan" class="admin-quick-pill is-active px-3.5 py-1.5 rounded-full text-xs font-bold border">Ringkasan</button>
+                <button type="button" data-tab="berita" class="admin-quick-pill px-3.5 py-1.5 rounded-full text-xs font-bold border">Berita (ID/AR)</button>
+                <button type="button" data-tab="ppdb" class="admin-quick-pill px-3.5 py-1.5 rounded-full text-xs font-bold border">PPDB</button>
+                <button type="button" data-tab="pengaturan" class="admin-quick-pill px-3.5 py-1.5 rounded-full text-xs font-bold border">Pengaturan & Akun</button>
+            </div>
+
+            <main class="p-4 sm:p-8 space-y-6 max-w-6xl w-full mx-auto">
+                <section id="tab-ringkasan" class="admin-tab-content grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-white rounded-2xl p-5 border">
+                        <p class="text-xs text-slate-500">Total Berita</p>
+                        <p id="stat-news-count" class="text-3xl font-extrabold text-forest-900 mt-1">0</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border">
+                        <p class="text-xs text-slate-500">Pendaftar PPDB</p>
+                        <p id="stat-ppdb-count" class="text-3xl font-extrabold text-forest-900 mt-1">0</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border">
+                        <p class="text-xs text-slate-500">Santri Aktif</p>
+                        <p id="stat-students-val" class="text-3xl font-extrabold text-forest-900 mt-1">1.250+</p>
+                    </div>
+                </section>
+
+                <section id="tab-berita" class="admin-tab-content hidden space-y-6">
+                    <form id="news-form" class="bg-white rounded-2xl p-6 border space-y-3">
+                        <h2 class="font-extrabold text-forest-900">Tambah Berita (ID / العربية)</h2>
+                        <input type="text" id="news-title" dir="auto" required placeholder="Judul berita" class="w-full px-4 py-2.5 rounded-xl border">
+                        <input type="text" id="news-summary" dir="auto" required placeholder="Ringkasan" class="w-full px-4 py-2.5 rounded-xl border">
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-theme-cta text-white font-bold text-sm">Simpan Berita</button>
+                    </form>
+                    <div id="admin-news-list" class="space-y-2"></div>
+                </section>
+
+                <section id="tab-ppdb" class="admin-tab-content hidden bg-white rounded-2xl p-6 border overflow-x-auto">
+                    <h2 class="font-extrabold text-forest-900 mb-3">Data PPDB</h2>
+                    <table class="w-full text-left text-sm min-w-[480px]">
+                        <thead><tr class="border-b text-xs text-slate-500"><th class="py-2">Nama</th><th>WA</th><th>Program</th><th>Status</th></tr></thead>
+                        <tbody id="admin-ppdb-tbody" class="divide-y"></tbody>
+                    </table>
+                </section>
+
+                <section id="tab-pengaturan" class="admin-tab-content hidden space-y-6">
+                    <form id="settings-form" class="bg-white rounded-2xl p-6 border space-y-4">
+                        <h2 class="font-extrabold text-forest-900">Statistik Beranda & Kontak</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <input type="text" id="set-phone" placeholder="WA Yayasan" class="px-4 py-2.5 rounded-xl border">
+                            <input type="text" id="set-students" placeholder="Santri Aktif" class="px-4 py-2.5 rounded-xl border">
+                            <input type="text" id="set-year" placeholder="Tahun Berdiri" class="px-4 py-2.5 rounded-xl border">
                         </div>
-                        <div class="bg-white rounded-2xl p-6 border border-emerald-100 shadow-sm flex items-center justify-between">
-                            <div>
-                                <p class="text-sm font-medium text-slate-500">Berita Aktif</p>
-                                <h3 id="stat-news-count" class="text-3xl font-extrabold text-forest-900 mt-1">0</h3>
-                            </div>
-                            <div class="w-12 h-12 rounded-xl bg-amber-50 text-gold-600 flex items-center justify-center">
-                                <i data-lucide="newspaper" class="w-6 h-6"></i>
-                            </div>
+                        <label class="inline-flex items-center gap-2 text-sm font-semibold">
+                            <input type="checkbox" id="set-ppdb-open"> Buka PPDB
+                        </label>
+                        <div><button type="submit" class="px-5 py-2.5 rounded-xl bg-theme-cta text-white font-bold text-sm">Simpan Pengaturan</button></div>
+                    </form>
+
+                    <div class="bg-white rounded-2xl p-6 border space-y-3">
+                        <h2 class="font-extrabold text-forest-900">Ganti Email & Sandi + OTP WA Yayasan</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <input type="email" id="acc-new-email" placeholder="Email baru" class="px-4 py-2.5 rounded-xl border">
+                            <input type="password" id="acc-current-pass" placeholder="Sandi lama" class="px-4 py-2.5 rounded-xl border">
+                            <input type="password" id="acc-new-pass" placeholder="Sandi baru" class="px-4 py-2.5 rounded-xl border">
                         </div>
-                        <div class="bg-white rounded-2xl p-6 border border-emerald-100 shadow-sm flex items-center justify-between">
-                            <div>
-                                <p class="text-sm font-medium text-slate-500">Jumlah Guru / Asatidz</p>
-                                <h3 id="stat-teacher-count" class="text-3xl font-extrabold text-forest-900 mt-1">0</h3>
-                            </div>
-                            <div class="w-12 h-12 rounded-xl bg-lime-50 text-forest-600 flex items-center justify-center">
-                                <i data-lucide="user-check" class="w-6 h-6"></i>
-                            </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" id="send-otp-btn" class="px-4 py-2 rounded-xl bg-emerald-50 border font-bold text-sm">Kirim OTP</button>
+                            <a id="wa-confirm-link" href="#" target="_blank" rel="noopener" class="hidden px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-sm">Buka WA</a>
                         </div>
-                        <div class="bg-white rounded-2xl p-6 border border-emerald-100 shadow-sm flex items-center justify-between">
-                            <div>
-                                <p class="text-sm font-medium text-slate-500">Santri / Siswa Aktif</p>
-                                <h3 class="text-3xl font-extrabold text-forest-900 mt-1">1.250+</h3>
-                            </div>
-                            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-forest-700 flex items-center justify-center">
-                                <i data-lucide="graduation-cap" class="w-6 h-6"></i>
-                            </div>
+                        <div id="otp-box" class="hidden flex flex-wrap gap-2 items-center">
+                            <input type="text" id="acc-otp-input" maxlength="6" placeholder="Kode 6 digit" class="w-36 px-3 py-2 rounded-xl border font-mono">
+                            <button type="button" id="verify-account-btn" class="px-4 py-2 rounded-xl bg-theme-cta text-white font-bold text-sm">Konfirmasi</button>
+                            <span id="otp-hint" class="text-xs text-slate-500"></span>
                         </div>
                     </div>
-
-                    <div class="bg-theme-accent text-white rounded-3xl p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-lg">
-                        <div>
-                            <h2 class="text-2xl font-bold mb-2">Selamat Datang di Ruang Admin!</h2>
-                            <p class="text-emerald-50/90 text-sm max-w-xl leading-relaxed">
-                                Semua perubahan yang Anda lakukan pada Berita, Data PPDB, Data Guru/Asatidz, serta Pengaturan & Logo Lembaga tersimpan otomatis di browser (<code class="bg-white/15 px-1.5 py-0.5 rounded">localStorage</code>) dan langsung memperbarui Halaman Pengunjung.
-                            </p>
-                        </div>
-                        <button onclick="switchAdminTab('berita')" class="shrink-0 px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-sm shadow-md transition-all">
-                            + Tambah Berita Baru
-                        </button>
-                    </div>
-                </div>
-
-                <!-- TAB 2: KELOLA BERITA -->
-                <div id="tab-berita" class="admin-tab-content hidden space-y-6">
-                    <div class="bg-white rounded-2xl p-6 border border-emerald-100 shadow-sm">
-                        <h3 id="news-form-title" class="text-lg font-bold text-forest-900 mb-4">Tambah Berita Baru</h3>
-                        <form id="admin-news-form" class="space-y-4">
-                            <input type="hidden" id="edit-news-id">
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                <div class="md:col-span-2">
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Judul Berita *</label>
-                                    <input type="text" id="admin-news-title" required placeholder="Masukkan judul berita..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-forest-600 outline-none text-sm">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label>
-                                    <select id="admin-news-category" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-forest-600 outline-none text-sm bg-white">
-                                        <option value="Pengumuman">Pengumuman</option>
-                                        <option value="Kajian">Kajian</option>
-                                        <option value="Prestasi">Prestasi</option>
-                                        <option value="Kegiatan">Kegiatan</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Ringkasan Singkat *</label>
-                                <input type="text" id="admin-news-summary" required placeholder="Teks singkat yang tampil di kartu berita..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-forest-600 outline-none text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Isi Lengkap Berita *</label>
-                                <textarea id="admin-news-content" required rows="3" placeholder="Tuliskan isi lengkap berita..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-forest-600 outline-none text-sm resize-none"></textarea>
-                            </div>
-                            <div class="flex gap-3">
-                                <button type="submit" class="px-5 py-2.5 rounded-xl bg-theme-cta text-white font-bold text-sm shadow-sm">Simpan Berita</button>
-                                <button type="button" id="cancel-edit-news" onclick="resetNewsForm()" class="hidden px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold text-sm">Batal Edit</button>
-                            </div>
-                        </form>
-                    </div>
-
-                    <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm overflow-hidden">
-                        <div class="p-5 border-b border-slate-100">
-                            <h3 class="font-bold text-forest-900">Daftar Berita & Kegiatan</h3>
-                        </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse text-sm">
-                                <thead class="bg-emerald-50/70 text-forest-900 font-semibold">
-                                    <tr>
-                                        <th class="p-4">Judul Berita</th>
-                                        <th class="p-4">Kategori</th>
-                                        <th class="p-4">Tanggal</th>
-                                        <th class="p-4 text-right">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="admin-news-tbody" class="divide-y divide-slate-100"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TAB 3: DATA PPDB -->
-                <div id="tab-ppdb" class="admin-tab-content hidden space-y-6">
-                    <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm overflow-hidden">
-                        <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <h3 class="font-bold text-forest-900">Daftar Pendaftar PPDB</h3>
-                            <span class="text-xs text-slate-500">Data otomatis masuk dari formulir pengunjung</span>
-                        </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse text-sm">
-                                <thead class="bg-emerald-50/70 text-forest-900 font-semibold">
-                                    <tr>
-                                        <th class="p-4">Nama Lengkap</th>
-                                        <th class="p-4">WhatsApp</th>
-                                        <th class="p-4">Asal / Domisili</th>
-                                        <th class="p-4">Program</th>
-                                        <th class="p-4">Status</th>
-                                        <th class="p-4 text-right">Ubah Status / Hapus</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="admin-ppdb-tbody" class="divide-y divide-slate-100"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TAB 4: DATA GURU / ASATIDZ -->
-                <div id="tab-guru" class="admin-tab-content hidden space-y-6">
-                    <div class="bg-white rounded-2xl p-6 border border-emerald-100 shadow-sm">
-                        <h3 id="teacher-form-title" class="text-lg font-bold text-forest-900 mb-4">Tambah Data Guru / Asatidz</h3>
-                        <form id="admin-teacher-form" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
-                            <input type="hidden" id="edit-teacher-id">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap & Gelar *</label>
-                                <input type="text" id="teacher-name" required placeholder="Contoh: Ust. Budi Santoso, Lc." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-forest-600 outline-none text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">NIP / ID Pengajar *</label>
-                                <input type="text" id="teacher-nip" required placeholder="YTC-004" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-forest-600 outline-none text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Bidang / Mata Pelajaran *</label>
-                                <input type="text" id="teacher-subject" required placeholder="Tahsin & Tajwid" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-forest-600 outline-none text-sm">
-                            </div>
-                            <div class="flex gap-2">
-                                <button type="submit" class="flex-1 px-4 py-2.5 rounded-xl bg-theme-cta text-white font-bold text-sm h-[42px]">
-                                    Simpan Data
-                                </button>
-                                <button type="button" id="cancel-edit-teacher" onclick="resetTeacherForm()" class="hidden px-3 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold text-sm h-[42px]">
-                                    Batal
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-
-                    <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm overflow-hidden">
-                        <div class="p-5 border-b border-slate-100">
-                            <h3 class="font-bold text-forest-900">Daftar Guru / Asatidz Aktif</h3>
-                        </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse text-sm">
-                                <thead class="bg-emerald-50/70 text-forest-900 font-semibold">
-                                    <tr>
-                                        <th class="p-4">Nama Guru / Asatidz</th>
-                                        <th class="p-4">NIP / ID</th>
-                                        <th class="p-4">Bidang / Mata Pelajaran</th>
-                                        <th class="p-4 text-right">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="admin-teacher-tbody" class="divide-y divide-slate-100"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TAB 5: PENGATURAN LEMBAGA & LOGO -->
-                <div id="tab-pengaturan" class="admin-tab-content hidden">
-                    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-emerald-100 shadow-sm max-w-2xl space-y-6">
-                        <div>
-                            <h3 class="text-xl font-bold text-forest-900 mb-1">Pengaturan Lembaga & Logo</h3>
-                            <p class="text-sm text-slate-500">Perubahan identitas dan logo yang Anda simpan di sini akan langsung diperbarui di seluruh halaman.</p>
-                        </div>
-
-                        <!-- Unggah Logo Kustom -->
-                        <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex flex-col sm:flex-row items-center gap-5">
-                            <div id="admin-logo-preview" class="w-24 h-24 rounded-2xl bg-white border-2 border-dashed border-emerald-300 flex flex-col items-center justify-center p-2 shadow-sm overflow-hidden shrink-0 text-center">
-                                <i data-lucide="image" class="w-7 h-7 text-emerald-400 mb-1"></i>
-                                <span class="text-[10px] font-medium text-slate-500 leading-tight">Belum ada logo</span>
-                            </div>
-                            <div class="space-y-2 text-center sm:text-left">
-                                <h4 class="font-bold text-forest-900 text-sm">Logo Lembaga</h4>
-                                <p class="text-xs text-slate-600">Unggah file gambar (PNG, JPG, JPEG, SVG, WebP). Secara default slot logo tampil kosong sampai Anda mengunggahnya.</p>
-                                <div class="flex flex-wrap gap-2 justify-center sm:justify-start pt-1">
-                                    <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-theme-cta text-white text-xs font-semibold shadow-sm transition-all">
-                                        <i data-lucide="upload" class="w-4 h-4"></i> Upload Logo
-                                        <input type="file" id="logo-upload-input" accept="image/png,image/jpeg,image/jpg,image/svg+xml,image/webp" class="hidden">
-                                    </label>
-                                    <button type="button" id="remove-logo-btn" onclick="removeCustomLogo()" class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-50 border border-red-200 hover:bg-red-100 text-red-600 text-xs font-semibold transition-colors">
-                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus Logo
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Unggah Video Latar Hero -->
-                        <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex flex-col sm:flex-row items-center gap-5">
-                            <div id="admin-video-preview" class="w-36 h-24 rounded-2xl bg-forest-950 border-2 border-dashed border-emerald-300 flex flex-col items-center justify-center p-2 shadow-sm overflow-hidden shrink-0 text-center text-emerald-100">
-                                <i data-lucide="video" class="w-7 h-7 text-limeglow-400 mb-1"></i>
-                                <span class="text-[10px] font-medium leading-tight">Belum ada video</span>
-                            </div>
-                            <div class="space-y-2 text-center sm:text-left">
-                                <h4 class="font-bold text-forest-900 text-sm">Video Latar Bagian Atas (Hero)</h4>
-                                <p class="text-xs text-slate-600">Unggah file video (MP4, WebM) untuk diputar otomatis di latar belakang hero dengan gradasi hijau tetap aktif.</p>
-                                <div class="flex flex-wrap gap-2 justify-center sm:justify-start pt-1">
-                                    <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-theme-cta text-white text-xs font-semibold shadow-sm transition-all">
-                                        <i data-lucide="film" class="w-4 h-4"></i> Upload Video
-                                        <input type="file" id="hero-video-upload-input" accept="video/mp4,video/webm,video/ogg" class="hidden">
-                                    </label>
-                                    <button type="button" id="remove-video-btn" onclick="removeHeroVideo()" class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-50 border border-red-200 hover:bg-red-100 text-red-600 text-xs font-semibold transition-colors">
-                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus Video
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <form id="admin-settings-form" class="space-y-4">
-                            <div>
-                                <label class="block text-sm font-semibold text-slate-700 mb-1">Nama Lembaga</label>
-                                <input type="text" id="setting-name" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-forest-600 outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-sm font-semibold text-slate-700 mb-1">Slogan / Motto</label>
-                                <input type="text" id="setting-slogan" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-forest-600 outline-none">
-                            </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-sm font-semibold text-slate-700 mb-1">Nomor Kontak / WhatsApp</label>
-                                    <input type="text" id="setting-phone" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-forest-600 outline-none">
-                                </div>
-                                <div>
-                                    <label class="block text-sm font-semibold text-slate-700 mb-1">Email Resmi</label>
-                                    <input type="email" id="setting-email" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-forest-600 outline-none">
-                                </div>
-                            </div>
-                            <div>
-                                <label class="block text-sm font-semibold text-slate-700 mb-1">Alamat Sekretariat</label>
-                                <textarea id="setting-address" rows="3" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-forest-600 outline-none resize-none"></textarea>
-                            </div>
-                            <button type="submit" class="px-6 py-3 rounded-xl bg-theme-cta text-white font-bold text-sm shadow-md">
-                                Simpan Pengaturan
-                            </button>
-                        </form>
-                    </div>
-                </div>
+                </section>
             </main>
         </div>
     </div>
 
-    <!-- ========================================================================= -->
-    <!-- MODAL LOGIN ADMIN                                                         -->
-    <!-- ========================================================================= -->
-    <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-forest-950/75 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl relative">
-            <!-- Header Modal bergradasi hijau -->
-            <div class="bg-theme-accent p-7 text-center text-white relative">
-                <button onclick="closeLoginModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition-colors">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-                <div class="brand-logo-slot hidden w-16 h-16 rounded-2xl bg-forest-950/70 border border-limeglow-400/40 items-center justify-center p-2 mx-auto mb-3 shadow-lg overflow-hidden"></div>
-                <h3 class="text-2xl font-bold">Login Ruang Admin</h3>
-                <p class="school-name text-xs text-limeglow-400 mt-1 font-medium">Yayasan Talaqqi Center Indonesia</p>
-            </div>
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-forest-950 text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-semibold"></div>
 
-            <div class="p-7">
-                <!-- Info Kredensial Demo -->
-                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 mb-5 text-xs text-forest-900 flex items-start gap-2.5">
-                    <i data-lucide="info" class="w-4 h-4 text-forest-700 shrink-0 mt-0.5"></i>
-                    <div>
-                        <strong>Akun Demo:</strong><br>
-                        Username: <code class="bg-emerald-100 px-1.5 py-0.5 rounded font-bold">admin</code> &nbsp;|&nbsp; Password: <code class="bg-emerald-100 px-1.5 py-0.5 rounded font-bold">admin123</code>
-                    </div>
-                </div>
-
-                <form id="login-form" class="space-y-4">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Username</label>
-                        <input type="text" id="login-username" required placeholder="admin" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-forest-600 outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
-                        <input type="password" id="login-password" required placeholder="admin123" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-forest-600 outline-none">
-                    </div>
-                    <p id="login-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 p-2.5 rounded-lg">Username atau password salah!</p>
-                    <button type="submit" class="w-full py-3.5 rounded-xl bg-theme-cta text-white font-bold shadow-md transition-all">
-                        Masuk ke Dashboard
-                    </button>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL DETAIL BERITA -->
-    <div id="news-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-forest-950/75 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
-            <button id="close-modal" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 text-forest-900 hover:bg-limeglow-400 flex items-center justify-center shadow-md">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-            <img id="modal-img" src="" alt="Gambar Berita" class="w-full h-60 object-cover">
-            <div class="p-6 sm:p-8">
-                <div class="flex items-center gap-3 text-xs font-semibold mb-3">
-                    <span id="modal-category" class="px-3 py-1 rounded-full bg-emerald-50 text-forest-800 border border-emerald-200">Kategori</span>
-                    <span id="modal-date" class="text-slate-500"></span>
-                </div>
-                <h3 id="modal-title" class="text-2xl font-bold text-forest-900 mb-4 leading-snug"></h3>
-                <p id="modal-content" class="text-slate-600 leading-relaxed whitespace-pre-line"></p>
-            </div>
-        </div>
-    </div>
-
-    <!-- NOTIFIKASI TOAST -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
-        <div class="bg-forest-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-limeglow-400/50 flex items-center gap-3 max-w-sm">
-            <i data-lucide="check-circle" class="w-5 h-5 text-limeglow-400 shrink-0"></i>
-            <p id="toast-message" class="text-sm font-medium">Berhasil disimpan!</p>
-        </div>
-    </div>
-
-    <!-- ========================================================================= -->
-    <!-- JAVASCRIPT & STATE MANAGEMENT (LOCALSTORAGE)                              -->
-    <!-- ========================================================================= -->
     <script>
-        // Variabel Konfigurasi Utama (Mudah diubah)
-        const NAMA_SEKOLAH = "Yayasan Talaqqi Center Indonesia";
+        const DEFAULT_ACCOUNT = { username: 'admin', email: 'admin@talaqqicenter.id', passwordHash: btoa('admin123') };
+        let account = { ...DEFAULT_ACCOUNT, ...(JSON.parse(localStorage.getItem('ytci_admin_account')) || {}) };
+        let isLoggedIn = sessionStorage.getItem('ytci_admin_auth') === '1';
+        let pendingOtp = null;
 
-        // Data Default
-        const DEFAULT_SETTINGS = {
-            name: NAMA_SEKOLAH,
-            slogan: "Mencetak Generasi Qur'ani & Berakhlak Mulia",
-            phone: "+62 812-3456-7890",
-            email: "info@talaqqicenter.id",
-            address: "Jl. Pendidikan Islam No. 123, Medan, Sumatera Utara",
-            customLogo: null,
-            heroVideo: null
-        };
+        let settings = { phone: '+62 812-3456-7890', statStudents: '1.250+', statYear: '2018', ppdbOpen: true, ...(JSON.parse(localStorage.getItem('ytci_settings')) || {}) };
+        let news = JSON.parse(localStorage.getItem('ytci_news')) || [];
+        let ppdb = JSON.parse(localStorage.getItem('ytci_ppdb')) || [];
 
-        const DEFAULT_NEWS = [
-            {
-                id: 1,
-                title: "Penerimaan Santri Baru Program Tahsin & Talaqqi Bersanad 2026/2027",
-                category: "Pengumuman",
-                date: "22 Des 2026",
-                img: "https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=800&q=80",
-                summary: "Pendaftaran kelas tahsin, talaqqi bersanad, dan tahfizh Al-Qur'an telah resmi dibuka.",
-                content: "Dengan mengharap ridha Allah SWT, Yayasan Talaqqi Center Indonesia resmi membuka pendaftaran santri dan peserta baru untuk tahun ajaran 2026/2027. Tersedia kelas tatap muka dan online."
-            },
-            {
-                id: 2,
-                title: "Wisuda Tahfizh & Penyerahan Sanad Angkatan ke-8",
-                category: "Prestasi",
-                date: "15 Des 2026",
-                img: "https://images.unsplash.com/photo-1585036156171-384164a8c675?auto=format&fit=crop&w=800&q=80",
-                summary: "Sebanyak 42 santri telah menyelesaikan setoran hafalan dan menerima ijazah sanad.",
-                content: "Acara wisuda berlangsung khidmat dihadiri oleh para masyayikh, orang tua santri, serta tokoh masyarakat. Semoga ilmu yang diraih menjadi berkah bagi umat."
-            },
-            {
-                id: 3,
-                title: "Daurah Bahasa Arab & Kajian Kitab Turats Bersama Asatidz",
-                category: "Kajian",
-                date: "08 Des 2026",
-                img: "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=800&q=80",
-                summary: "Program intensif akhir pekan untuk memperdalam kaidah Nahwu, Sharaf, dan Fiqih.",
-                content: "Alhamdulillah, daurah intensif diikuti dengan penuh antusias oleh peserta dari berbagai kalangan pelajar, mahasiswa, dan masyarakat umum."
-            }
-        ];
-
-        const DEFAULT_PPDB = [
-            { id: 101, name: "Rizky Pratama", phone: "081234567891", school: "Medan Marelan", major: "Tahsin & Talaqqi Bersanad", status: "Diterima" },
-            { id: 102, name: "Aulia Rahma", phone: "085298765432", school: "Medan Helvetia", major: "Tahfizh Al-Qur'an 30 Juz", status: "Pending" }
-        ];
-
-        const DEFAULT_TEACHERS = [
-            { id: 1, name: "Ust. Dr. H. Ahmad Hidayat, Lc., M.A.", nip: "YTC-001", subject: "Pimpinan & Sanad Al-Qur'an" },
-            { id: 2, name: "Ustadzah Siti Rahmawati, S.Pd.I.", nip: "YTC-002", subject: "Tahsin & Tahfizh Akhwat" },
-            { id: 3, name: "Ust. Budi Santoso, Lc.", nip: "YTC-003", subject: "Bahasa Arab & Ilmu Alat" }
-        ];
-
-        // Load / Simpan State di localStorage
-        let appState = {
-            settings: JSON.parse(localStorage.getItem('ytci_settings')) || DEFAULT_SETTINGS,
-            news: JSON.parse(localStorage.getItem('ytci_news')) || DEFAULT_NEWS,
-            ppdb: JSON.parse(localStorage.getItem('ytci_ppdb')) || DEFAULT_PPDB,
-            teachers: JSON.parse(localStorage.getItem('ytci_teachers')) || DEFAULT_TEACHERS
-        };
-
-        function saveState() {
-            localStorage.setItem('ytci_settings', JSON.stringify(appState.settings));
-            localStorage.setItem('ytci_news', JSON.stringify(appState.news));
-            localStorage.setItem('ytci_ppdb', JSON.stringify(appState.ppdb));
-            localStorage.setItem('ytci_teachers', JSON.stringify(appState.teachers));
+        function toast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(window._t);
+            window._t = setTimeout(() => el.classList.add('hidden'), 2600);
         }
 
-        let toastTimeout = null;
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            const toastMsg = document.getElementById('toast-message');
-            if (!toast || !toastMsg) return;
-            toastMsg.textContent = message;
-            toast.classList.remove('hidden');
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-4', 'opacity-0');
-            });
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.add('translate-y-4', 'opacity-0');
-                setTimeout(() => toast.classList.add('hidden'), 300);
-            }, 3000);
-        }
-
-        // Render Video Latar Hero & Pratinjau di Admin
-        function renderHeroVideo() {
-            const videoUrl = appState.settings.heroVideo;
-            const heroVideoEl = document.getElementById('hero-bg-video');
-            const previewEl = document.getElementById('admin-video-preview');
-            const removeBtn = document.getElementById('remove-video-btn');
-
-            if (heroVideoEl) {
-                if (videoUrl) {
-                    heroVideoEl.src = videoUrl;
-                    heroVideoEl.classList.remove('hidden');
-                    heroVideoEl.play().catch(() => {});
-                } else {
-                    heroVideoEl.pause();
-                    heroVideoEl.removeAttribute('src');
-                    heroVideoEl.load();
-                    heroVideoEl.classList.add('hidden');
-                }
-            }
-
-            if (previewEl && removeBtn) {
-                if (videoUrl) {
-                    previewEl.innerHTML = `<video src="${videoUrl}" muted loop autoplay playsinline class="w-full h-full object-cover rounded-xl"></video>`;
-                    removeBtn.classList.remove('hidden');
-                } else {
-                    previewEl.innerHTML = `<i data-lucide="video" class="w-7 h-7 text-limeglow-400 mb-1"></i><span class="text-[10px] font-medium leading-tight">Belum ada video</span>`;
-                    removeBtn.classList.add('hidden');
-                    lucide.createIcons();
-                }
-            }
-        }
-
-        // Render Logo Lembaga (Kosong secara default, tampil jika diunggah di Ruang Admin)
-        function renderLogos() {
-            const logoUrl = appState.settings.customLogo;
-            const slots = document.querySelectorAll('.brand-logo-slot');
-            const previewEl = document.getElementById('admin-logo-preview');
-            const removeBtn = document.getElementById('remove-logo-btn');
-
-            slots.forEach(slot => {
-                if (logoUrl) {
-                    slot.innerHTML = `<img src="${logoUrl}" alt="Logo Lembaga" class="w-full h-full object-contain">`;
-                    slot.classList.remove('hidden');
-                    slot.classList.add('flex');
-                } else {
-                    slot.innerHTML = '';
-                    slot.classList.add('hidden');
-                    slot.classList.remove('flex');
-                }
-            });
-
-            if (previewEl && removeBtn) {
-                if (logoUrl) {
-                    previewEl.innerHTML = `<img src="${logoUrl}" alt="Pratinjau Logo" class="w-full h-full object-contain rounded-xl">`;
-                    removeBtn.classList.remove('hidden');
-                } else {
-                    previewEl.innerHTML = `<i data-lucide="image" class="w-7 h-7 text-emerald-400 mb-1"></i><span class="text-[10px] font-medium text-slate-500 leading-tight">Belum ada logo</span>`;
-                    removeBtn.classList.add('hidden');
-                    lucide.createIcons();
-                }
-            }
-        }
-
-        // Terapkan Pengaturan Lembaga ke Seluruh Halaman
-        function applySettings() {
-            document.querySelectorAll('.school-name').forEach(el => el.textContent = appState.settings.name);
-            document.querySelectorAll('.school-slogan').forEach(el => el.textContent = appState.settings.slogan);
-            document.querySelectorAll('.school-phone').forEach(el => el.textContent = appState.settings.phone);
-            document.querySelectorAll('.school-email').forEach(el => el.textContent = appState.settings.email);
-            document.querySelectorAll('.school-address').forEach(el => el.textContent = appState.settings.address);
-            document.title = `${appState.settings.name} - ${appState.settings.slogan}`;
-
-            // Isi form pengaturan di Admin
-            document.getElementById('setting-name').value = appState.settings.name;
-            document.getElementById('setting-slogan').value = appState.settings.slogan;
-            document.getElementById('setting-phone').value = appState.settings.phone;
-            document.getElementById('setting-email').value = appState.settings.email;
-            document.getElementById('setting-address').value = appState.settings.address;
-
-            renderLogos();
-            renderHeroVideo();
-        }
-
-        // Render Semua Data
-        function renderAll() {
-            applySettings();
-            renderPublicNews();
-            renderAdminNews();
-            renderAdminPPDB();
-            renderAdminTeachers();
-
-            document.getElementById('public-stat-teachers').textContent = appState.teachers.length;
-            document.getElementById('stat-ppdb-count').textContent = appState.ppdb.length;
-            document.getElementById('stat-news-count').textContent = appState.news.length;
-            document.getElementById('stat-teacher-count').textContent = appState.teachers.length;
-
+        function checkAuth() {
+            document.getElementById('admin-login-screen').classList.toggle('hidden', isLoggedIn);
+            document.getElementById('admin-dashboard').classList.toggle('hidden', !isLoggedIn);
+            document.getElementById('admin-active-email').textContent = account.email;
+            if (isLoggedIn) renderAdmin();
             lucide.createIcons();
         }
 
-        // Render Berita di Halaman Pengunjung
-        function renderPublicNews() {
-            const container = document.getElementById('news-container');
-            container.innerHTML = '';
-            appState.news.forEach(item => {
-                const card = document.createElement('article');
-                card.className = "bg-white rounded-2xl overflow-hidden border border-emerald-100 shadow-sm hover:shadow-xl transition-all flex flex-col cursor-pointer group";
-                card.innerHTML = `
-                    <div class="relative h-48 overflow-hidden bg-emerald-950">
-                        <img src="${item.img || 'https://placehold.co/600x400/0b3b09/f4c430?text=Berita+Talaqqi'}" onerror="this.src='https://placehold.co/600x400/0b3b09/f4c430?text=Berita+Talaqqi'" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-forest-900/90 text-limeglow-400 text-xs font-semibold border border-limeglow-400/30">${item.category}</span>
-                    </div>
-                    <div class="p-6 flex flex-col flex-grow">
-                        <div class="text-xs text-slate-500 font-medium mb-2">${item.date}</div>
-                        <h3 class="font-bold text-lg text-forest-900 mb-2 leading-snug line-clamp-2">${item.title}</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-grow">${item.summary}</p>
-                        <span class="text-sm font-bold text-forest-700 group-hover:text-forest-900">Baca Selengkapnya →</span>
-                    </div>
-                `;
-                card.addEventListener('click', () => openNewsModal(item));
-                container.appendChild(card);
-            });
-        }
-
-        // Render Tabel Berita di Ruang Admin
-        function renderAdminNews() {
-            const tbody = document.getElementById('admin-news-tbody');
-            tbody.innerHTML = '';
-            appState.news.forEach(item => {
-                const tr = document.createElement('tr');
-                tr.className = "hover:bg-emerald-50/40";
-                tr.innerHTML = `
-                    <td class="p-4 font-semibold text-forest-900 max-w-xs truncate">${item.title}</td>
-                    <td class="p-4"><span class="px-2.5 py-1 rounded-full bg-emerald-50 text-forest-800 text-xs font-semibold border border-emerald-200">${item.category}</span></td>
-                    <td class="p-4 text-slate-500">${item.date}</td>
-                    <td class="p-4 text-right space-x-2 whitespace-nowrap">
-                        <button onclick="editNews(${item.id})" class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100 text-xs font-semibold">Edit</button>
-                        <button onclick="deleteNews(${item.id})" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 text-xs font-semibold">Hapus</button>
-                    </td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        // Render Tabel PPDB di Ruang Admin
-        function renderAdminPPDB() {
-            const tbody = document.getElementById('admin-ppdb-tbody');
-            tbody.innerHTML = '';
-            appState.ppdb.forEach(item => {
-                const badgeColor = item.status === 'Diterima' ? 'bg-emerald-100 text-forest-800' :
-                                   item.status === 'Ditolak' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800';
-                const tr = document.createElement('tr');
-                tr.className = "hover:bg-emerald-50/40";
-                tr.innerHTML = `
-                    <td class="p-4 font-semibold text-forest-900">${item.name}</td>
-                    <td class="p-4 text-slate-600">${item.phone}</td>
-                    <td class="p-4 text-slate-600">${item.school}</td>
-                    <td class="p-4 text-slate-600">${item.major}</td>
-                    <td class="p-4"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeColor}">${item.status}</span></td>
-                    <td class="p-4 text-right space-x-1.5 whitespace-nowrap">
-                        <button onclick="updatePPDBStatus(${item.id}, 'Diterima')" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-forest-700 hover:bg-emerald-100 text-xs font-semibold">Terima</button>
-                        <button onclick="updatePPDBStatus(${item.id}, 'Pending')" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100 text-xs font-semibold">Pending</button>
-                        <button onclick="updatePPDBStatus(${item.id}, 'Ditolak')" class="px-2.5 py-1 rounded-lg bg-orange-50 text-orange-700 hover:bg-orange-100 text-xs font-semibold">Tolak</button>
-                        <button onclick="deletePPDB(${item.id})" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 text-xs font-semibold">Hapus</button>
-                    </td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        // Render Tabel Guru / Asatidz di Ruang Admin
-        function renderAdminTeachers() {
-            const tbody = document.getElementById('admin-teacher-tbody');
-            tbody.innerHTML = '';
-            appState.teachers.forEach(item => {
-                const tr = document.createElement('tr');
-                tr.className = "hover:bg-emerald-50/40";
-                tr.innerHTML = `
-                    <td class="p-4 font-semibold text-forest-900">${item.name}</td>
-                    <td class="p-4 text-slate-600">${item.nip}</td>
-                    <td class="p-4"><span class="px-2.5 py-1 rounded-full bg-emerald-50 text-forest-800 text-xs font-semibold">${item.subject}</span></td>
-                    <td class="p-4 text-right space-x-2 whitespace-nowrap">
-                        <button onclick="editTeacher(${item.id})" class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100 text-xs font-semibold">Edit</button>
-                        <button onclick="deleteTeacher(${item.id})" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 text-xs font-semibold">Hapus</button>
-                    </td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        // ==================== AKSI ADMIN ====================
-        // Tambah / Edit Berita
-        document.getElementById('admin-news-form').addEventListener('submit', (e) => {
+        document.getElementById('admin-login-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            const editId = document.getElementById('edit-news-id').value;
-            const title = document.getElementById('admin-news-title').value;
-            const category = document.getElementById('admin-news-category').value;
-            const summary = document.getElementById('admin-news-summary').value;
-            const content = document.getElementById('admin-news-content').value;
-
-            if (editId) {
-                const idx = appState.news.findIndex(n => n.id == editId);
-                if (idx !== -1) {
-                    appState.news[idx] = { ...appState.news[idx], title, category, summary, content };
-                    showToast("Berita berhasil diperbarui!");
-                }
-            } else {
-                const today = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
-                appState.news.unshift({
-                    id: Date.now(),
-                    title,
-                    category,
-                    summary,
-                    content,
-                    date: today,
-                    img: "https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=800&q=80"
-                });
-                showToast("Berita baru berhasil ditambahkan!");
-            }
-            resetNewsForm();
-            saveState();
-            renderAll();
-        });
-
-        window.editNews = function(id) {
-            const item = appState.news.find(n => n.id === id);
-            if (!item) return;
-            document.getElementById('edit-news-id').value = item.id;
-            document.getElementById('admin-news-title').value = item.title;
-            document.getElementById('admin-news-category').value = item.category;
-            document.getElementById('admin-news-summary').value = item.summary;
-            document.getElementById('admin-news-content').value = item.content;
-            document.getElementById('news-form-title').textContent = "Edit Berita";
-            document.getElementById('cancel-edit-news').classList.remove('hidden');
-        };
-
-        window.resetNewsForm = function() {
-            document.getElementById('admin-news-form').reset();
-            document.getElementById('edit-news-id').value = '';
-            document.getElementById('news-form-title').textContent = "Tambah Berita Baru";
-            document.getElementById('cancel-edit-news').classList.add('hidden');
-        };
-
-        window.deleteNews = function(id) {
-            appState.news = appState.news.filter(n => n.id !== id);
-            saveState();
-            renderAll();
-            showToast("Berita telah dihapus.");
-        };
-
-        // PPDB Form dari Halaman Pengunjung
-        document.getElementById('ppdb-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            appState.ppdb.unshift({
-                id: Date.now(),
-                name: document.getElementById('ppdb-nama').value,
-                phone: document.getElementById('ppdb-telepon').value,
-                school: document.getElementById('ppdb-asal').value,
-                major: document.getElementById('ppdb-jurusan').value,
-                status: "Pending"
-            });
-            saveState();
-            renderAll();
-            e.target.reset();
-            showToast("Pendaftaran PPDB berhasil dikirim! Data masuk ke Ruang Admin.");
-        });
-
-        window.updatePPDBStatus = function(id, status) {
-            const item = appState.ppdb.find(p => p.id === id);
-            if (item) {
-                item.status = status;
-                saveState();
-                renderAll();
-                showToast(`Status pendaftar diubah menjadi ${status}.`);
-            }
-        };
-
-        window.deletePPDB = function(id) {
-            appState.ppdb = appState.ppdb.filter(p => p.id !== id);
-            saveState();
-            renderAll();
-            showToast("Data pendaftar dihapus.");
-        };
-
-        // Tambah / Edit / Hapus Guru & Asatidz
-        document.getElementById('admin-teacher-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const editId = document.getElementById('edit-teacher-id').value;
-            const name = document.getElementById('teacher-name').value;
-            const nip = document.getElementById('teacher-nip').value;
-            const subject = document.getElementById('teacher-subject').value;
-
-            if (editId) {
-                const idx = appState.teachers.findIndex(t => t.id == editId);
-                if (idx !== -1) {
-                    appState.teachers[idx] = { ...appState.teachers[idx], name, nip, subject };
-                    showToast("Data guru/asatidz berhasil diperbarui!");
-                }
-            } else {
-                appState.teachers.unshift({ id: Date.now(), name, nip, subject });
-                showToast("Data guru/asatidz berhasil ditambahkan!");
-            }
-            resetTeacherForm();
-            saveState();
-            renderAll();
-        });
-
-        window.editTeacher = function(id) {
-            const item = appState.teachers.find(t => t.id === id);
-            if (!item) return;
-            document.getElementById('edit-teacher-id').value = item.id;
-            document.getElementById('teacher-name').value = item.name;
-            document.getElementById('teacher-nip').value = item.nip;
-            document.getElementById('teacher-subject').value = item.subject;
-            document.getElementById('teacher-form-title').textContent = "Edit Data Guru / Asatidz";
-            document.getElementById('cancel-edit-teacher').classList.remove('hidden');
-        };
-
-        window.resetTeacherForm = function() {
-            document.getElementById('admin-teacher-form').reset();
-            document.getElementById('edit-teacher-id').value = '';
-            document.getElementById('teacher-form-title').textContent = "Tambah Data Guru / Asatidz";
-            document.getElementById('cancel-edit-teacher').classList.add('hidden');
-        };
-
-        window.deleteTeacher = function(id) {
-            appState.teachers = appState.teachers.filter(t => t.id !== id);
-            saveState();
-            renderAll();
-            showToast("Data guru/asatidz dihapus.");
-        };
-
-        // Unggah Logo Kustom (FileReader -> base64 ke localStorage)
-        document.getElementById('logo-upload-input').addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-            if (!file.type.startsWith('image/')) {
-                showToast("Mohon pilih file gambar yang valid (PNG, JPG, SVG, WebP).");
-                return;
-            }
-            const reader = new FileReader();
-            reader.onload = function(event) {
-                appState.settings.customLogo = event.target.result;
-                saveState();
-                renderLogos();
-                showToast("Logo lembaga berhasil ditambahkan!");
-                e.target.value = '';
-            };
-            reader.readAsDataURL(file);
-        });
-
-        window.removeCustomLogo = function() {
-            appState.settings.customLogo = null;
-            saveState();
-            renderLogos();
-            showToast("Logo lembaga berhasil dihapus.");
-        };
-
-        // Unggah & Hapus Video Latar Hero
-        document.getElementById('hero-video-upload-input').addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-            if (!file.type.startsWith('video/')) {
-                showToast("Mohon pilih file video yang valid (MP4, WebM, OGG).");
-                return;
-            }
-            const reader = new FileReader();
-            reader.onload = function(event) {
-                try {
-                    appState.settings.heroVideo = event.target.result;
-                    saveState();
-                    renderHeroVideo();
-                    showToast("Video latar hero berhasil dipasang!");
-                } catch (err) {
-                    // Fallback jika ukuran video melebihi batas kuota localStorage
-                    const objectUrl = URL.createObjectURL(file);
-                    appState.settings.heroVideo = objectUrl;
-                    renderHeroVideo();
-                    showToast("Video dipasang untuk sesi ini (ukuran file besar).");
-                }
-                e.target.value = '';
-            };
-            reader.readAsDataURL(file);
-        });
-
-        window.removeHeroVideo = function() {
-            appState.settings.heroVideo = null;
-            saveState();
-            renderHeroVideo();
-            showToast("Video latar hero berhasil dihapus.");
-        };
-
-        // Simpan Pengaturan Lembaga
-        document.getElementById('admin-settings-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            appState.settings.name = document.getElementById('setting-name').value;
-            appState.settings.slogan = document.getElementById('setting-slogan').value;
-            appState.settings.phone = document.getElementById('setting-phone').value;
-            appState.settings.email = document.getElementById('setting-email').value;
-            appState.settings.address = document.getElementById('setting-address').value;
-            saveState();
-            renderAll();
-            showToast("Pengaturan lembaga berhasil diperbarui!");
-        });
-
-        // ==================== NAVIGASI LOGIN & TAB ====================
-        function openLoginModal() {
-            document.getElementById('login-error').classList.add('hidden');
-            document.getElementById('login-modal').classList.remove('hidden');
-            document.getElementById('login-modal').classList.add('flex');
-        }
-
-        function closeLoginModal() {
-            document.getElementById('login-modal').classList.add('hidden');
-            document.getElementById('login-modal').classList.remove('flex');
-        }
-
-        document.getElementById('login-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const user = document.getElementById('login-username').value;
-            const pass = document.getElementById('login-password').value;
-
-            if (user === 'admin' && pass === 'admin123') {
-                closeLoginModal();
-                document.getElementById('public-view').classList.add('hidden');
-                document.getElementById('admin-view').classList.remove('hidden');
-                window.scrollTo(0, 0);
-                showToast("Selamat datang di Ruang Admin!");
+            const u = document.getElementById('login-user').value.trim().toLowerCase();
+            const p = document.getElementById('login-pass').value;
+            if ((u === account.username.toLowerCase() || u === account.email.toLowerCase()) && btoa(p) === account.passwordHash) {
+                isLoggedIn = true;
+                sessionStorage.setItem('ytci_admin_auth', '1');
+                document.getElementById('login-error').classList.add('hidden');
+                checkAuth();
+                toast('Berhasil masuk.');
             } else {
                 document.getElementById('login-error').classList.remove('hidden');
             }
         });
 
-        window.exitAdminView = function() {
-            document.getElementById('admin-view').classList.add('hidden');
-            document.getElementById('public-view').classList.remove('hidden');
-            window.scrollTo(0, 0);
-        };
+        document.getElementById('admin-logout-btn').addEventListener('click', () => {
+            isLoggedIn = false;
+            sessionStorage.removeItem('ytci_admin_auth');
+            checkAuth();
+        });
 
-        window.logoutAdmin = function() {
-            document.getElementById('login-form').reset();
-            exitAdminView();
-            showToast("Anda telah keluar dari Ruang Admin.");
-        };
-
-        window.switchAdminTab = function(tabName) {
-            document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
-            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
-
-            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
-                btn.classList.remove('bg-limeglow-500/20', 'text-white', 'border', 'border-limeglow-400/30');
-                const icon = btn.querySelector('i, svg');
-                if (icon) icon.classList.remove('text-limeglow-400');
-
-                if (btn.getAttribute('data-tab') === tabName) {
-                    btn.classList.add('bg-limeglow-500/20', 'text-white', 'border', 'border-limeglow-400/30');
-                    if (icon) icon.classList.add('text-limeglow-400');
-                }
-            });
-
-            const titles = {
-                dashboard: "Ringkasan Statistik",
-                berita: "Kelola Berita & Kegiatan",
-                ppdb: "Data PPDB",
-                guru: "Data Guru / Asatidz",
-                pengaturan: "Pengaturan Lembaga & Logo"
-            };
-            document.getElementById('admin-page-title').textContent = titles[tabName];
-
+        function switchTab(tab) {
+            document.querySelectorAll('.admin-tab-content').forEach(s => s.classList.add('hidden'));
+            document.getElementById('tab-' + tab).classList.remove('hidden');
+            document.querySelectorAll('.admin-nav-btn, .admin-quick-pill').forEach(b => b.classList.toggle('is-active', b.dataset.tab === tab));
+            document.getElementById('admin-page-title').textContent = tab.charAt(0).toUpperCase() + tab.slice(1);
             document.getElementById('admin-sidebar').classList.add('-translate-x-full');
-        };
-
-        // Sidebar Mobile Toggle
-        document.getElementById('open-sidebar-btn').addEventListener('click', () => {
-            const sidebar = document.getElementById('admin-sidebar');
-            sidebar.classList.remove('-translate-x-full');
-            sidebar.classList.add('is-open');
-        });
-        document.getElementById('close-sidebar-btn').addEventListener('click', () => {
-            const sidebar = document.getElementById('admin-sidebar');
-            sidebar.classList.add('-translate-x-full');
-            sidebar.classList.remove('is-open');
-        });
-
-        // Pengalih 2 Versi Tampilan: Auto, PC (Desktop), dan HP (Handphone)
-        let currentViewportMode = localStorage.getItem('ytci_viewport_mode') || 'auto';
-
-        window.setViewportMode = function(mode) {
-            currentViewportMode = mode;
-            localStorage.setItem('ytci_viewport_mode', mode);
-
-            const htmlEl = document.documentElement;
-            htmlEl.classList.remove('force-mobile-view');
-
-            if (mode === 'hp') {
-                htmlEl.classList.add('force-mobile-view');
-            }
-
-            document.querySelectorAll('.view-mode-btn').forEach(btn => {
-                btn.classList.toggle('is-active', btn.getAttribute('data-mode') === mode);
-            });
-
-            const labelMap = {
-                auto: 'Mode tampilan otomatis mengikuti layar.',
-                pc: 'Mode tampilan PC / Desktop aktif.',
-                hp: 'Mode tampilan Handphone / Mobile aktif.'
-            };
-            showToast(labelMap[mode] || labelMap.auto);
-        };
-
-        // Mobile Menu Public View
-        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
-        });
-        document.querySelectorAll('.mobile-link').forEach(link => {
-            link.addEventListener('click', () => {
-                document.getElementById('mobile-menu').classList.add('hidden');
-            });
-        });
-
-        // Modal Detail Berita
-        function openNewsModal(item) {
-            document.getElementById('modal-img').src = item.img || 'https://placehold.co/600x400/0b3b09/f4c430?text=Berita+Talaqqi';
-            document.getElementById('modal-category').textContent = item.category;
-            document.getElementById('modal-date').textContent = item.date;
-            document.getElementById('modal-title').textContent = item.title;
-            document.getElementById('modal-content').textContent = item.content;
-            document.getElementById('news-modal').classList.remove('hidden');
-            document.getElementById('news-modal').classList.add('flex');
+            document.getElementById('admin-sidebar-backdrop').classList.add('hidden');
         }
-        document.getElementById('close-modal').addEventListener('click', () => {
-            document.getElementById('news-modal').classList.add('hidden');
-            document.getElementById('news-modal').classList.remove('flex');
+        document.querySelectorAll('.admin-nav-btn, .admin-quick-pill').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+        document.getElementById('open-admin-sidebar').addEventListener('click', () => {
+            document.getElementById('admin-sidebar').classList.remove('-translate-x-full');
+            document.getElementById('admin-sidebar-backdrop').classList.remove('hidden');
+        });
+        document.getElementById('close-admin-sidebar').addEventListener('click', () => {
+            document.getElementById('admin-sidebar').classList.add('-translate-x-full');
+            document.getElementById('admin-sidebar-backdrop').classList.add('hidden');
+        });
+        document.getElementById('admin-sidebar-backdrop').addEventListener('click', () => {
+            document.getElementById('admin-sidebar').classList.add('-translate-x-full');
+            document.getElementById('admin-sidebar-backdrop').classList.add('hidden');
         });
 
-        // Inisialisasi Pertama Kali
-        setViewportMode(currentViewportMode);
-        renderAll();
+        document.getElementById('open-public-link').addEventListener('click', (e) => {
+            if (['blob:', 'about:'].includes(window.location.protocol) || window.location.hostname.includes('usercontent')) {
+                e.preventDefault();
+                toast('Di preview tunggal, buka index.html secara terpisah atau di hosting.');
+            }
+        });
+
+        function renderAdmin() {
+            document.getElementById('stat-news-count').textContent = news.length;
+            document.getElementById('stat-ppdb-count').textContent = ppdb.length;
+            document.getElementById('stat-students-val').textContent = settings.statStudents || '1.250+';
+
+            document.getElementById('admin-news-list').innerHTML = news.map(n => `
+                <div class="bg-white p-4 rounded-xl border flex justify-between items-center gap-3">
+                    <div><p class="font-bold text-forest-900" dir="auto">${n.title}</p><p class="text-xs text-slate-500" dir="auto">${n.summary}</p></div>
+                    <button onclick="delNews(${n.id})" class="text-red-600 text-xs font-bold">Hapus</button>
+                </div>
+            `).join('');
+
+            document.getElementById('admin-ppdb-tbody').innerHTML = ppdb.map(p => `
+                <tr><td class="py-2 font-semibold">${p.name}</td><td>${p.phone}</td><td>${p.major}</td><td>${p.status}</td></tr>
+            `).join('');
+
+            document.getElementById('set-phone').value = settings.phone || '';
+            document.getElementById('set-students').value = settings.statStudents || '';
+            document.getElementById('set-year').value = settings.statYear || '';
+            document.getElementById('set-ppdb-open').checked = settings.ppdbOpen !== false;
+            document.getElementById('acc-new-email').value = account.email;
+        }
+
+        document.getElementById('news-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            news.unshift({
+                id: Date.now(),
+                title: document.getElementById('news-title').value.trim(),
+                summary: document.getElementById('news-summary').value.trim(),
+                category: 'Pengumuman',
+                date: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })
+            });
+            localStorage.setItem('ytci_news', JSON.stringify(news));
+            e.target.reset();
+            renderAdmin();
+            toast('Berita tersimpan.');
+        });
+        window.delNews = (id) => { news = news.filter(x => x.id !== id); localStorage.setItem('ytci_news', JSON.stringify(news)); renderAdmin(); };
+
+        document.getElementById('settings-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            settings.phone = document.getElementById('set-phone').value.trim();
+            settings.statStudents = document.getElementById('set-students').value.trim();
+            settings.statYear = document.getElementById('set-year').value.trim();
+            settings.ppdbOpen = document.getElementById('set-ppdb-open').checked;
+            localStorage.setItem('ytci_settings', JSON.stringify(settings));
+            renderAdmin();
+            toast('Pengaturan tersimpan.');
+        });
+
+        document.getElementById('send-otp-btn').addEventListener('click', () => {
+            if (btoa(document.getElementById('acc-current-pass').value) !== account.passwordHash) return toast('Sandi lama salah.');
+            const code = String(Math.floor(100000 + Math.random() * 900000));
+            pendingOtp = { code, expires: Date.now() + 5 * 60 * 1000 };
+            const digits = (settings.phone || '').replace(/\D/g, '');
+            const wa = document.getElementById('wa-confirm-link');
+            if (digits) {
+                wa.href = `https://wa.me/${digits}?text=${encodeURIComponent('Kode OTP Admin YTCI: ' + code)}`;
+                wa.classList.remove('hidden');
+            }
+            document.getElementById('otp-box').classList.remove('hidden');
+            document.getElementById('otp-hint').textContent = 'OTP lokal: ' + code;
+        });
+
+        document.getElementById('verify-account-btn').addEventListener('click', () => {
+            const code = document.getElementById('acc-otp-input').value.trim();
+            if (!pendingOtp || Date.now() > pendingOtp.expires || code !== pendingOtp.code) return toast('OTP tidak valid.');
+            const em = document.getElementById('acc-new-email').value.trim();
+            const pw = document.getElementById('acc-new-pass').value;
+            if (em) account.email = em;
+            if (pw) account.passwordHash = btoa(pw);
+            localStorage.setItem('ytci_admin_account', JSON.stringify(account));
+            pendingOtp = null;
+            document.getElementById('otp-box').classList.add('hidden');
+            document.getElementById('admin-active-email').textContent = account.email;
+            toast('Akun diperbarui.');
+        });
+
+        checkAuth();
     </script>
 </body>
 </html>
